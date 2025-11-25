@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTO Mastery Roadmap - 6 Month Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --bg-tertiary: #252b4a;
+            --text-primary: #e8edf4;
+            --text-secondary: #a0aec0;
+            --accent-primary: #667eea;
+            --accent-secondary: #764ba2;
+            --accent-tertiary: #f093fb;
+            --success: #48bb78;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .view-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .filter-btn:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-overview {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .progress-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .progress-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .progress-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-tertiary);
+        }
+
+        .month-section {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            animation: fadeInUp 0.8s ease-out backwards;
+            transition: all 0.3s ease;
+        }
+
+        .month-section:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .month-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-tertiary);
+        }
+
+        .month-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-ring {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+
+        .progress-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .progress-ring .bg {
+            stroke: var(--bg-tertiary);
+        }
+
+        .progress-ring .progress {
+            stroke: var(--accent-primary);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .month-goal {
+            background: var(--bg-tertiary);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .goal-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .goal-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .task-item {
+            background: var(--bg-tertiary);
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .task-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+            background: rgba(72, 187, 120, 0.1);
+        }
+
+        .task-checkbox {
+            min-width: 24px;
+            min-height: 24px;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--accent-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .task-checkbox:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: scale(1.1);
+        }
+
+        .task-checkbox.checked {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .task-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .task-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .task-description ul {
+            margin: 0.5rem 0 0 1.5rem;
+        }
+
+        .task-description li {
+            margin: 0.25rem 0;
+        }
+
+        .certification-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .outcome-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 1px solid var(--accent-primary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .outcome-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-tertiary);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .outcome-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .reset-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .reset-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .progress-overview {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .month-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        .final-outcomes {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 0.8s ease-out backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-outcomes::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .final-outcomes-content {
+            position: relative;
+        }
+
+        .final-outcomes h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .outcome-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .outcome-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .outcome-card ul {
+            list-style: none;
+        }
+
+        .outcome-card li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin: 0.5rem 0;
+        }
+
+        .outcome-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>⭐ CTO Mastery Roadmap</h1>
+        <p class="subtitle">Your 6-Month Journey to Top 0.1% Technical Leadership</p>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <div class="view-filters">
+                <button class="filter-btn active" data-view="all">All Months</button>
+                <button class="filter-btn" data-view="current">Current Month</button>
+                <button class="filter-btn" data-view="week">This Week</button>
+            </div>
+            <div class="progress-overview">
+                <div class="progress-item">
+                    <span class="progress-label">Overall Progress</span>
+                    <span class="progress-value" id="overall-progress">0%</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Tasks Completed</span>
+                    <span class="progress-value" id="tasks-completed">0/0</span>
+                </div>
+            </div>
+            <button class="reset-btn" id="reset-btn">Reset All</button>
+        </div>
+
+        <div id="roadmap-content"></div>
+
+        <div class="final-outcomes">
+            <div class="final-outcomes-content">
+                <h2>🏆 After 6 Months You'll Have</h2>
+                <div class="outcomes-grid">
+                    <div class="outcome-card">
+                        <h3>Elite Certifications</h3>
+                        <ul>
+                            <li>Harvard CS50</li>
+                            <li>Meta Backend Developer</li>
+                            <li>AWS Solutions Architect – Associate</li>
+                            <li>Google Cloud / Google SE</li>
+                            <li>System Design Mastery</li>
+                        </ul>
+                    </div>
+                    <div class="outcome-card">
+                        <h3>Elite Skills</h3>
+                        <ul>
+                            <li>Distributed systems</li>
+                            <li>Cloud architecture</li>
+                            <li>AI engineering</li>
+                            <li>Databases / infra</li>
+                            <li>System design</li>
+                            <li>DevOps fundamentals</li>
+                            <li>Technical writing & leadership</li>
+                        </ul>
+                    </div>
+                    <div class="outcome-card">
+                        <h3>CTO Artifacts</h3>
+                        <ul>
+                            <li>Technical vision</li>
+                            <li>Architecture roadmap</li>
+                            <li>Documented system designs</li>
+                            <li>Hiring rubric</li>
+                            <li>Engineering playbook</li>
+                            <li>High-level AI strategy document</li>
+                        </ul>
+                    </div>
+                    <div class="outcome-card">
+                        <h3>Executive Presence</h3>
+                        <ul>
+                            <li>Speak like a staff/principal engineer</li>
+                            <li>Think like a strategist</li>
+                            <li>Lead like a CTO</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const roadmapData = [
+            {
+                month: 1,
+                title: "Month 1 — The CTO Foundation Layer",
+                goal: "Build elite fundamentals + establish strong mental models",
+                tasks: [
+                    {
+                        title: "Harvard CS50 (Foundational CS)",
+                        description: "Absorb the core CS concepts that let you speak with authority as a technical leader."
+                    },
+                    {
+                        title: "Start 'Designing Data-Intensive Applications' (DDIA)",
+                        description: "THE CTO bible for distributed systems - begin reading and taking notes."
+                    },
+                    {
+                        title: "Begin CTO Thinking Training",
+                        description: "Read foundational leadership books:<ul><li>The Manager's Path</li><li>The Art of Leadership: Small Things Done Well</li><li>The Pragmatic Programmer</li><li>High Output Management (Andy Grove)</li></ul>"
+                    },
+                    {
+                        title: "Start Harvard CS50 Certificate",
+                        description: "Work towards completing the certification.",
+                        certification: true
+                    }
+                ],
+                outcome: "You fill gaps in fundamentals and begin speaking in proper engineering abstractions."
+            },
+            {
+                month: 2,
+                title: "Month 2 — Architecture & High-Level Systems Mastery",
+                goal: "Think like a systems architect, not a coder",
+                tasks: [
+                    {
+                        title: "Complete CS50 Final Projects",
+                        description: "Finish all course projects and earn certification.",
+                        certification: true
+                    },
+                    {
+                        title: "Start 'Grokking the System Design Interview'",
+                        description: "Learn:<ul><li>Service discovery</li><li>Event-driven architecture</li><li>Load balancing</li><li>Queues, sharding</li><li>CAP theorem</li><li>Microservices vs monolith tradeoffs</li></ul>"
+                    },
+                    {
+                        title: "DDIA — 2 chapters/week",
+                        description: "Continue systematic reading to understand how actual CTOs think."
+                    },
+                    {
+                        title: "Start Documenting System Design Write-ups",
+                        description: "Practice architectural thinking:<ul><li>'How I would design Shopify backend'</li><li>'Architecture for a marketplace with 10M users'</li></ul>"
+                    }
+                ],
+                outcome: "You now speak like a senior architect, not a senior dev."
+            },
+            {
+                month: 3,
+                title: "Month 3 — Backend + Cloud Mastery (Modern CTO Stack)",
+                goal: "Become one of the strongest backend minds in the room",
+                tasks: [
+                    {
+                        title: "Meta Backend Developer Certificate",
+                        description: "Deepen expertise in:<ul><li>API best practices</li><li>Advanced database design</li><li>Distributed messaging</li><li>Testing at scale</li><li>Backend reliability</li></ul>",
+                        certification: true
+                    },
+                    {
+                        title: "AWS Foundations (Prep for Solutions Architect)",
+                        description: "Learn:<ul><li>VPC</li><li>IAM</li><li>Autoscaling</li><li>Serverless patterns</li><li>Zero-trust architecture</li></ul>"
+                    },
+                    {
+                        title: "Start AI Foundations for CTOs",
+                        description: "Take courses:<ul><li>DeepLearning.AI 'AI for Everyone'</li><li>'AI Engineering Basics'</li><li>Learn embeddings, LLM architecture, RAG</li></ul>"
+                    }
+                ],
+                outcome: "You can architect world-class backend systems and understand AI enough to lead teams building with it."
+            },
+            {
+                month: 4,
+                title: "Month 4 — Advanced System Design, Infra & AI Leadership",
+                goal: "Become dangerous in architecture + cloud + AI",
+                tasks: [
+                    {
+                        title: "Grokking Advanced System Design",
+                        description: "Design complex systems:<ul><li>Scalable search</li><li>Secure payment systems</li><li>Messaging systems</li><li>High-throughput pipelines</li><li>Real-time systems (WebSockets, Kafka, etc.)</li></ul>"
+                    },
+                    {
+                        title: "Finish AWS SAA Prep",
+                        description: "Complete 50+ architecture scenarios and prepare for certification exam."
+                    },
+                    {
+                        title: "AI Engineering (CTO Level)",
+                        description: "Study:<ul><li>Vector databases</li><li>Embeddings</li><li>Retrieval pipelines</li><li>Observing + monitoring LLM systems</li><li>Evaluation metrics</li></ul>"
+                    },
+                    {
+                        title: "CTO Leadership Skills Development",
+                        description: "Learn:<ul><li>How to run an engineering org</li><li>How to hire & evaluate engineers</li><li>How to create technical roadmaps</li><li>Architecture decision-making</li></ul><br>Books:<ul><li>Staff Engineer</li><li>An Elegant Puzzle (Will Larson)</li><li>Platform Engineering (Team Topologies mindset)</li></ul>"
+                    },
+                    {
+                        title: "AWS Certified Solutions Architect – Associate",
+                        description: "Take and pass the certification exam.",
+                        certification: true
+                    }
+                ],
+                outcome: "You can lead AI + cloud initiatives, design complex systems, and speak like a staff/principal engineer."
+            },
+            {
+                month: 5,
+                title: "Month 5 — Execution, Scaling Engineering Teams & AI Integration",
+                goal: "Operate like a CTO, not an engineer",
+                tasks: [
+                    {
+                        title: "Build CTO Artifact Portfolio",
+                        description: "Create:<ul><li>Technical vision document</li><li>Architecture roadmap</li><li>Engineering onboarding plan</li><li>Coding standards</li><li>Infrastructure blueprint</li><li>LLM integration strategy</li><li>Security baseline checklist</li></ul>"
+                    },
+                    {
+                        title: "Technical Writing Mastery",
+                        description: "Study:<ul><li>Amazon 'Narratives & 6-page memos'</li><li>Google engineering design docs</li></ul>"
+                    },
+                    {
+                        title: "Google SE or AI Certification",
+                        description: "Choose:<ul><li>Google IT Automation with Python (generalist)</li><li>Google Cloud Digital Leader (for AI/cloud focus)</li></ul>",
+                        certification: true
+                    },
+                    {
+                        title: "Staff+ Engineering Review",
+                        description: "Practice:<ul><li>RFCs (Request for Comments)</li><li>ADRs (Architecture Decision Records)</li><li>Architecture proposal documents</li></ul>"
+                    }
+                ],
+                outcome: "You now think, communicate, and structure engineering initiatives like a tech executive."
+            },
+            {
+                month: 6,
+                title: "Month 6 — The CTO Transformation (AI, Strategy, Leadership)",
+                goal: "Step fully into CTO identity + build your technical empire",
+                tasks: [
+                    {
+                        title: "Build Complete System Design Portfolio",
+                        description: "Document:<ul><li>'Architecture of my startup from 0 → 1 → 100k users'</li><li>'RAG architecture for supplier intelligence platform'</li><li>'Scaling engineering culture at a startup'</li></ul>"
+                    },
+                    {
+                        title: "AI Deepening (CTO Advantage)",
+                        description: "Take:<ul><li>DeepLearning.AI 'LLMOps'</li><li>LangChain / RAG engineering courses</li><li>Vector database design (Weaviate, Pinecone, Mongo Atlas Vector, Qdrant)</li></ul>"
+                    },
+                    {
+                        title: "Final Capstone Project: CTO Edition",
+                        description: "Build:<ul><li>Complete cloud architecture</li><li>AI-powered internal tool</li><li>Monitoring, testing, security</li><li>Documentation in CTO style</li></ul>"
+                    },
+                    {
+                        title: "CTO Leadership Development",
+                        description: "Study:<ul><li>Strategy</li><li>People management at scale</li><li>Decision-making frameworks</li><li>Crisis leadership</li></ul><br>Books:<ul><li>The Phoenix Project</li><li>Accelerate</li><li>Inspired (product culture)</li><li>Good Strategy, Bad Strategy</li></ul>"
+                    },
+                    {
+                        title: "Google Cloud Associate Engineer (Optional Elite Certification)",
+                        description: "Insane recruiter magnet - optional but highly recommended.",
+                        certification: true
+                    }
+                ],
+                outcome: "You are technically excellent, strategically sharp, and leader-ready."
+            }
+        ];
+
+        let completedTasks = JSON.parse(localStorage.getItem('ctoRoadmapProgress')) || {};
+        let currentView = 'all';
+        const startDate = new Date(); // Adjust this to your actual start date
+        
+        function initRoadmap() {
+            renderRoadmap();
+            updateProgress();
+            setupEventListeners();
+        }
+
+        function renderRoadmap() {
+            const content = document.getElementById('roadmap-content');
+            content.innerHTML = '';
+
+            roadmapData.forEach((monthData, monthIndex) => {
+                const monthSection = document.createElement('div');
+                monthSection.className = 'month-section';
+                monthSection.dataset.month = monthData.month;
+                monthSection.style.animationDelay = `${monthIndex * 0.1}s`;
+
+                const monthProgress = calculateMonthProgress(monthData.month);
+                const circumference = 2 * Math.PI * 26;
+                const offset = circumference - (monthProgress / 100) * circumference;
+
+                monthSection.innerHTML = `
+                    <div class="month-header">
+                        <h2 class="month-title">${monthData.title}</h2>
+                        <div class="month-progress">
+                            <div class="progress-ring">
+                                <svg width="60" height="60">
+                                    <circle class="bg" cx="30" cy="30" r="26"></circle>
+                                    <circle class="progress" cx="30" cy="30" r="26" 
+                                            stroke-dasharray="${circumference}" 
+                                            stroke-dashoffset="${offset}"></circle>
+                                </svg>
+                                <div class="progress-text">${monthProgress}%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="month-goal">
+                        <div class="goal-label">🎯 Goal</div>
+                        <div class="goal-text">${monthData.goal}</div>
+                    </div>
+                    <div class="task-list">
+                        ${monthData.tasks.map((task, taskIndex) => {
+                            const taskId = `m${monthData.month}-t${taskIndex}`;
+                            const isCompleted = completedTasks[taskId] || false;
+                            return `
+                                <div class="task-item ${isCompleted ? 'completed' : ''}" data-task-id="${taskId}">
+                                    <div class="task-checkbox ${isCompleted ? 'checked' : ''}" onclick="toggleTask('${taskId}')"></div>
+                                    <div class="task-content">
+                                        <div class="task-title">${task.title}</div>
+                                        <div class="task-description">${task.description}</div>
+                                        ${task.certification ? '<span class="certification-badge">✓ Certification</span>' : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="outcome-section">
+                        <div class="outcome-title">CTO Outcome</div>
+                        <div class="outcome-text">${monthData.outcome}</div>
+                    </div>
+                `;
+
+                content.appendChild(monthSection);
+            });
+
+            applyViewFilter();
+        }
+
+        function toggleTask(taskId) {
+            completedTasks[taskId] = !completedTasks[taskId];
+            localStorage.setItem('ctoRoadmapProgress', JSON.stringify(completedTasks));
+            renderRoadmap();
+            updateProgress();
+        }
+
+        function calculateMonthProgress(month) {
+            const monthData = roadmapData.find(m => m.month === month);
+            if (!monthData) return 0;
+
+            let completed = 0;
+            monthData.tasks.forEach((task, index) => {
+                const taskId = `m${month}-t${index}`;
+                if (completedTasks[taskId]) completed++;
+            });
+
+            return Math.round((completed / monthData.tasks.length) * 100);
+        }
+
+        function updateProgress() {
+            let totalTasks = 0;
+            let completedCount = 0;
+
+            roadmapData.forEach(monthData => {
+                totalTasks += monthData.tasks.length;
+                monthData.tasks.forEach((task, index) => {
+                    const taskId = `m${monthData.month}-t${index}`;
+                    if (completedTasks[taskId]) completedCount++;
+                });
+            });
+
+            const overallProgress = Math.round((completedCount / totalTasks) * 100);
+            document.getElementById('overall-progress').textContent = overallProgress + '%';
+            document.getElementById('tasks-completed').textContent = `${completedCount}/${totalTasks}`;
+        }
+
+        function getCurrentMonth() {
+            const now = new Date();
+            const diffTime = Math.abs(now - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const diffMonths = Math.floor(diffDays / 30);
+            return Math.min(diffMonths + 1, 6);
+        }
+
+        function applyViewFilter() {
+            const sections = document.querySelectorAll('.month-section');
+            
+            if (currentView === 'all') {
+                sections.forEach(section => section.classList.remove('hidden'));
+            } else if (currentView === 'current') {
+                const currentMonth = getCurrentMonth();
+                sections.forEach(section => {
+                    const month = parseInt(section.dataset.month);
+                    if (month === currentMonth) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            } else if (currentView === 'week') {
+                const currentMonth = getCurrentMonth();
+                sections.forEach(section => {
+                    const month = parseInt(section.dataset.month);
+                    if (month === currentMonth) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            }
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentView = this.dataset.view;
+                    applyViewFilter();
+                });
+            });
+
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                    completedTasks = {};
+                    localStorage.removeItem('ctoRoadmapProgress');
+                    renderRoadmap();
+                    updateProgress();
+                }
+            });
+        }
+
+        window.toggleTask = toggleTask;
+        initRoadmap();
+    </script>
+</body>
+</html>
